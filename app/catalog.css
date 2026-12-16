@@ -1,0 +1,295 @@
+.shelf,
+.domainIndex button,
+.syllabus button,
+.pathList button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  gap: 12px;
+}
+.domainIndex,
+.pathList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 12px 0 40px;
+}
+.domainIndex button,
+.syllabus button,
+.pathList button {
+  padding: 16px 8px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.domainIndex button > div,
+.pathList button small {
+  margin-right: auto;
+}
+.domainIndex button > span,
+.syllabus summary span {
+  color: #6941b5;
+  font: 14px var(--mono);
+  min-width: 32px;
+}
+.domainIndex small {
+  font: 13px "Inter Variable";
+  margin-top: 4px;
+}
+.shelf h2 {
+  margin: 8px 0;
+}
+.shelf button {
+  color: #6033b3;
+  font-size: 14px;
+}
+.syllabus {
+  margin-top: 44px;
+}
+.syllabus summary span {
+  display: inline-block;
+  min-width: 88px;
+  margin-left: 12px;
+}
+.syllabus summary {
+  padding: 4px 0;
+}
+.syllabus button {
+  padding-left: 32px;
+}
+.syllabus button:first-of-type {
+  margin-top: 16px;
+}
+.pathList button {
+  justify-content: start;
+  padding-block: 12px;
+}
+.pathList button small {
+  margin: 0;
+}
+.pathList svg {
+  margin-left: auto;
+}
+.pathList h3 {
+  margin: 20px 0;
+}
+.courseHead select,
+.tools select {
+  max-width: min(100%, 360px);
+}
+.chapterList .entry span,
+.train .entry span,
+.entry span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+header {
+  overflow: hidden;
+}
+header > span:not(.divider) {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+header .search,
+.guideButton {
+  flex-shrink: 0;
+}
+header > button:not(.search, .guideButton) {
+  white-space: normal;
+  text-align: left;
+}
+.inputPlot {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.plotValues {
+  font: 12px var(--mono);
+  margin: 8px 0;
+  color: var(--muted);
+}
+.paper .conceptPlot details p {
+  font-size: 14px;
+}
+.formula {
+  max-width: 100%;
+}
+.worked > div,
+.wrap article,
+.practice,
+.paper {
+  overflow-wrap: anywhere;
+}
+.worked .step {
+  white-space: pre-wrap;
+}
+.basicNote {
+  font-size: 14px;
+  color: #535359;
+}
+.basicNote summary {
+  color: #6033b3;
+}
+.basicNote p {
+  margin: 8px 0 0;
+}
+@media (max-width: 850px) {
+  .domainIndex,
+  .pathList {
+    grid-template-columns: 1fr;
+  }
+  .shelf {
+    flex-wrap: wrap;
+  }
+  .tools select,
+  .courseHead select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .meta {
+    flex-wrap: wrap;
+  }
+  .eyebrow {
+    max-width: 62%;
+  }
+  .ref {
+    display: none;
+  }
+  .entry {
+    gap: 4px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .shelf button {
+    padding-left: 0;
+  }
+  .train .entry {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .train .chip {
+    flex-shrink: 0;
+  }
+  .work-input output {
+    margin-left: auto;
+  }
+}
+.case {
+  margin: 48px 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.case p {
+  max-width: 76ch;
+}
+.case h2 {
+  margin: 12px 0;
+}
+.case svg:not(.lucide) {
+  width: 100%;
+  display: block;
+  max-width: 680px;
+  font: 13px var(--mono);
+  fill: #46444c;
+}
+.case .work-input {
+  max-width: 620px;
+}
+.mixChoices,
+.caseGrid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.mixChoices button {
+  border: 1px solid var(--line);
+  font-size: 14px;
+  padding: 10px 12px;
+}
+.mixChoices button[aria-pressed="true"] {
+  background: #222126;
+  color: white;
+}
+.caseGrid > div {
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.riskSummary {
+  padding: 16px 24px;
+}
+.riskSummary output {
+  font-size: 40px;
+  display: block;
+  margin: 4px 0;
+  color: #6635be;
+  letter-spacing: -0.04em;
+}
+.scrollTable {
+  overflow-x: auto;
+}
+.scrollTable table {
+  border-collapse: collapse;
+  font: 14px var(--mono);
+  width: 100%;
+  max-width: 700px;
+}
+.scrollTable td,
+.scrollTable th {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  white-space: nowrap;
+}
+.scrollTable th:first-child {
+  text-align: left;
+}
+.case details {
+  padding: 16px 0;
+}
+.case .simOutput svg {
+  margin: 20px 0;
+}
+.basicNote {
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+.basicNote div {
+  padding: 8px 0;
+}
+.case pre {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .caseGrid {
+    display: block;
+  }
+  .riskSummary {
+    padding: 16px 0;
+  }
+  .mixChoices {
+    gap: 6px;
+  }
+  .mixChoices button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .case .simOutput svg {
+    min-width: 420px;
+  }
+  .case .simOutput {
+    overflow-x: auto;
+  }
+  .case .simOutput p {
+    max-width: 100%;
+  }
+  .courseHead select {
+    white-space: normal;
+  }
+}

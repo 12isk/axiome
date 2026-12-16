@@ -1,0 +1,173 @@
+.guideButton {
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 8px 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.guideButton.first {
+  background: #f2edfc;
+  color: #6033b3;
+}
+.guide {
+  color: var(--ink);
+  width: min(540px, 94vw);
+  max-height: 90dvh;
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 16px;
+  overscroll-behavior: contain;
+  white-space: normal;
+  font:
+    400 15px "Inter Variable",
+    sans-serif;
+}
+.guide::backdrop {
+  background: #17151e63;
+}
+html:has(.guide[open]) {
+  overflow: hidden;
+}
+.guide .row,
+.guideFoot,
+.progressSteps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.guide small {
+  margin: 0;
+}
+.progressSteps {
+  gap: 6px;
+  margin: 12px 0 24px;
+}
+.progressSteps span {
+  flex: 1;
+  background: var(--line);
+  height: 3px;
+}
+.progressSteps .past {
+  background: var(--purple);
+}
+.guide h2 {
+  outline: none;
+  margin: 0 0 12px;
+}
+.guide p {
+  margin: 8px 0 16px;
+}
+.guide .black {
+  color: white;
+}
+.guideMap > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.guideMap p {
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.guideMap svg {
+  margin-top: 2px;
+}
+.guideFoot {
+  margin-top: 24px;
+}
+.guide .work-input output {
+  font-size: 20px;
+}
+.guide form {
+  margin-top: 24px;
+}
+.conceptPlot {
+  margin: 0 0 16px;
+}
+.conceptPlot svg {
+  width: 100%;
+  display: block;
+  max-width: 520px;
+  margin: auto;
+  font:
+    13px "Inter Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.conceptPlot figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.conceptPlot details {
+  padding: 10px 0;
+  font-size: 14px;
+  border: 0;
+}
+.conceptPlot summary {
+  color: #6033b3;
+}
+.conceptPlot details p {
+  font-size: 14px;
+}
+.desc,
+.conceptMeaning {
+  max-width: 76ch;
+  color: #49494f;
+  line-height: 1.6;
+  font-size: 16px;
+}
+.desc strong,
+.conceptMeaning strong {
+  font-weight: 550;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.conceptMeaning {
+  margin: 16px 0;
+}
+.tryGuide .conceptPlot svg {
+  max-width: 320px;
+}
+@media (max-width: 1050px) {
+  header > span:not(.divider),
+  header > svg:last-of-type {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  header .divider,
+  header .divider + button,
+  header .divider + button + svg {
+    display: none;
+  }
+  .guideButton {
+    padding: 8px;
+    gap: 4px;
+  }
+  .guide {
+    padding: 20px;
+  }
+  .guide form {
+    flex-wrap: wrap;
+  }
+  .guideFoot .black {
+    padding: 12px;
+  }
+  .guide p {
+    font-size: 14px;
+  }
+  header > button:not(.guideButton) {
+    white-space: normal;
+  }
+}
+@media (max-width: 410px) {
+  .conceptPlot svg {
+    font-size: 14px;
+  }
+  .guideButton svg {
+    display: none;
+  }
+}

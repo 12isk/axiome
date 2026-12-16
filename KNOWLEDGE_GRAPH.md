@@ -1,0 +1,76 @@
+# Bases utiles par leçon
+
+Les numéros renvoient à CURRICULUM.md. Les liens ne bloquent pas la navigation.
+
+- 06.01 La loi normale ← 03.01, 05.01
+- 06.02 La loi binomiale ← 06.03, 04.01
+- 03.01 Moyenne et écart-type ← 04.02
+- 05.01 Densité et répartition ← 04.02
+- 06.03 Épreuve de Bernoulli ← 04.02
+- 04.01 Combinaisons ← 04.02
+- 04.02 Fractions et probabilités ← Accès direct
+- 16.01 Diversification et volatilité ← 03.01, 10.01, 10.02
+- 11.01 Vecteurs et produit scalaire ← 04.02
+- 10.01 Covariance ← 03.01, 03.03
+- 15.01 Masques booléens ← 04.02
+- 15.02 Marches aléatoires et cumul ← 06.03, 01.01
+- 16.02 Pondération inverse-volatilité ← 03.01, 02.01
+- 17.01 Portefeuille de variance minimale ← 16.01, 11.04, 13.01
+- 15.03 Indexation, tranches et copies ← 04.02
+- 11.02 Dimensions et transposition ← 04.02
+- 15.04 Vectorisation et broadcasting ← 11.02
+- 15.05 Axes et réductions NumPy ← 11.02, 03.01
+- 11.03 Produit matriciel et produit terme à terme ← 11.01, 11.02
+- 13.01 Matrices de corrélation et de covariance ← 10.02, 11.03
+- 11.04 Systèmes, déterminant et inverse ← 11.03, 01.04
+- 06.04 Loi uniforme continue ← 05.01
+- 15.06 Simulation, graine et Monte-Carlo ← 06.03, 15.02
+- 16.03 Annualisation de la volatilité ← 03.03, 01.02
+- 02.01 Moyenne pondérée et rendement attendu ← 11.01, 04.02
+- 16.04 Ratio de Sharpe ← 16.03, 02.01
+- 10.02 Corrélation de Pearson ← 10.01, 03.01
+- 13.02 Centrage et réduction ← 03.01
+- 02.02 Variation relative et rendement ← 04.02
+- 02.03 Intérêts simples et composés ← 02.02, 01.02
+- 02.04 Actualisation et valeur actuelle ← 02.03, 01.04
+- 02.05 Exponentielle et rendement logarithmique ← 02.02, 01.02
+- 01.01 Suites, indices et somme sigma ← 04.02
+- 01.02 Puissances et racines ← 04.02
+- 01.03 Fonctions et lecture de graphique ← 04.02
+- 01.04 Équations et inéquations ← 01.03
+- 03.02 Médiane et valeurs extrêmes ← 03.01
+- 03.03 Variance et correction d’échantillon ← 03.01, 01.02
+- 03.04 Quantiles, quartiles et écart interquartile ← 03.02
+- 04.03 Probabilité conditionnelle et indépendance ← 04.02
+- 04.04 Probabilités totales et théorème de Bayes ← 04.03
+- 05.02 Espérance et scénarios ← 02.01, 06.03
+- 06.05 Loi de Poisson ← 05.02
+- 06.06 Loi exponentielle ← 06.05, 05.01
+- 07.01 Échantillonnage et erreur standard ← 03.03, 01.02
+- 07.02 Grands nombres et théorème central limite ← 07.01, 06.02, 06.01
+- 08.01 Intervalle de confiance d’une moyenne ← 07.01, 06.01
+- 09.01 Hypothèses, test Z et p-value ← 08.01, 13.02
+- 12.01 Régression linéaire et résidus ← 01.03, 10.01, 03.03
+- 13.03 Analyse en composantes principales ← 13.01, 13.02, 11.05
+- 14.01 Séries temporelles et moyenne mobile ← 03.01, 15.03
+- 17.02 Limites, dérivée et tangente ← 01.03, 01.02
+- 17.03 Primitives et intégrales ← 17.02
+- 07.03 Représentativité et biais de sélection ← 02.01
+- 08.02 Estimation d’une proportion et vraisemblance ← 05.02, 07.01
+- 09.02 Erreurs de décision et puissance ← 09.01
+- 12.02 R² et qualité de l’ajustement ← 12.01
+- 14.02 Autocorrélation et modèle AR(1) ← 12.01, 10.02
+- 17.04 Gradient et dérivées partielles ← 17.02, 11.01
+- 11.05 Valeurs propres et directions principales ← 11.03, 13.01
+- 06.07 Loi géométrique ← 06.03
+- 06.08 Loi hypergéométrique ← 04.01, 04.03
+- 06.09 Loi log-normale ← 02.05, 06.01
+- 06.10 Loi et test t de Student ← 08.01, 09.01
+- 06.11 Khi-deux et adéquation ← 09.01, 03.03
+- 06.12 Fisher et analyse de variance ← 03.03, 09.01
+- 16.05 Value at Risk et Expected Shortfall ← 03.04, 05.02
+- 16.06 Bêta et modèle CAPM ← 10.01, 12.01, 16.04
+- 12.03 Régression logistique ← 12.01, 02.05
+- 14.03 Volatilité conditionnelle et GARCH ← 14.02, 03.03
+- 13.04 Classification et regroupement ← 13.02, 01.02
+- 17.05 Frontière efficiente et vente à découvert ← 17.01, 02.01, 16.01

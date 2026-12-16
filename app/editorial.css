@@ -1,0 +1,269 @@
+body {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+nav {
+  padding-inline: 12px;
+}
+nav > div > button {
+  padding: 8px 12px;
+  min-height: 36px;
+  font-weight: 400;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+nav .active {
+  color: var(--ink);
+  background: #ececed;
+  font-weight: 500;
+}
+h5,
+h4,
+.meta {
+  font: 500 12px "Inter Variable";
+  text-transform: none;
+  letter-spacing: normal;
+}
+h5 {
+  margin: 24px 12px 8px;
+}
+.brand {
+  font-weight: 600;
+  padding: 24px 12px 12px;
+}
+.lucide {
+  stroke-width: 1.5;
+}
+.eyebrow {
+  color: var(--muted);
+}
+.avatar {
+  background: #eaeaec;
+}
+.wrap {
+  margin-top: 32px;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(36px, 3.5vw, 52px);
+}
+h2 {
+  font-size: clamp(24px, 2.1vw, 32px);
+}
+article {
+  max-width: 740px;
+}
+article p,
+.worked p {
+  line-height: 1.7;
+}
+article small {
+  font-size: 13px;
+}
+pre {
+  line-height: 1.7;
+  background: #f6f6f5;
+}
+.tabs {
+  margin: 20px 0 24px;
+}
+button {
+  border-radius: 8px;
+  transition:
+    background-color 0.16s ease-out,
+    color 0.16s ease-out;
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline-offset: 2px;
+}
+.courseHead,
+.phases,
+.work-input,
+.paper .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.courseHead {
+  margin: 24px 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.courseHead span,
+.phases span,
+.step,
+.work-input output {
+  font: 14px var(--mono);
+}
+.courseHead span {
+  color: var(--muted);
+}
+.courseHead select {
+  font-weight: 500;
+}
+.practice {
+  margin: 24px 0 48px;
+  scroll-margin-top: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.phases {
+  justify-content: start;
+  gap: 32px;
+  background: #fafaf9;
+  padding-inline: 20px;
+  border-block: 1px solid var(--line);
+}
+.phases button {
+  border-radius: 0;
+  padding: 16px 0;
+  color: var(--muted);
+  gap: 8px;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+.phases span {
+  font-size: 12px;
+}
+.phases button[aria-pressed="true"] {
+  color: #6033b3;
+  border-color: currentColor;
+}
+.worked {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 64px);
+  padding: 32px 0 20px;
+}
+.worked > div {
+  min-width: 0;
+}
+.worked h2 {
+  margin: 4px 0 16px;
+  max-width: 22ch;
+}
+.worked p {
+  font-size: 16px;
+  margin: 12px 0 0;
+}
+.work-input {
+  margin: 28px 0 12px;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.work-input output {
+  color: #6033b3;
+}
+.paper {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 3vw, 48px);
+}
+.paper .row {
+  color: var(--muted);
+  font-size: 14px;
+}
+.paper > output {
+  display: block;
+  color: #6735c7;
+  font-size: clamp(36px, 3.2vw, 52px);
+  letter-spacing: -0.05em;
+  margin: 4px 0 20px;
+  font-weight: 500;
+}
+.step {
+  padding: 12px 0;
+  border-bottom: 1px dotted #bfbfc4;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.paper p {
+  font-size: 15px;
+}
+.nextStep {
+  margin: 0 0 16px auto;
+  font-weight: 500;
+  padding: 12px;
+  color: #6033b3;
+}
+.challenge {
+  max-width: 680px;
+  margin: 32px auto;
+}
+.chapterList {
+  margin-top: 48px;
+}
+.entry[aria-current] {
+  color: #6033b3;
+}
+@media (min-width: 960px) and (max-width: 1180px) {
+  nav > div > button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .worked {
+    display: block;
+    padding: 20px 0 8px;
+  }
+  .paper {
+    margin-top: 28px;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+  .phases {
+    padding-inline: 8px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .phases button {
+    font-size: 12px;
+    min-height: 48px;
+    padding: 12px 0;
+  }
+  .phases span {
+    display: none;
+  }
+  .courseHead select {
+    width: 100%;
+  }
+  .wrap {
+    margin-top: 20px;
+  }
+  .practice {
+    margin: 20px 0 32px;
+  }
+  .graph text {
+    font-size: 22px;
+  }
+  .graph text[text-anchor="end"] {
+    font-size: 19px;
+  }
+  .challenge form {
+    flex-wrap: wrap;
+  }
+  .tabs {
+    gap: 12px;
+  }
+  .worked p {
+    font-size: 15px;
+  }
+  .courseHead {
+    margin: 16px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
