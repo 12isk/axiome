@@ -89,7 +89,8 @@
 header {
   overflow: hidden;
 }
-header > span:not(.divider) {
+header .headerTitle {
+  min-width: 0;
   text-overflow: ellipsis;
   overflow: hidden;
 }

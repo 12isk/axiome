@@ -10,8 +10,10 @@ import {
 } from "./curriculum/portfolio.mjs";
 import { fmt } from "./math.mjs";
 import { PythonCode } from "./PythonCode";
+import { useGraphMotion } from "./useGraphMotion";
 const pct = (n) => fmt(n * 100, 2) + " %";
 export default function PortfolioCase({ go }) {
+  const motion = useGraphMotion();
   const [x, X] = useState(0),
     [choice, C] = useState(false),
     [matrix, M] = useState(0);
@@ -77,6 +79,7 @@ export default function PortfolioCase({ go }) {
       <div className="caseGrid">
         <div>
           <svg
+            ref={motion}
             role="img"
             aria-label={"Pondérations de A à E · " + w.map(pct).join(", ")}
             viewBox="0 0 360 201"
@@ -88,6 +91,7 @@ export default function PortfolioCase({ go }) {
                   {"ABCDE"[i]}
                 </text>
                 <rect
+                  data-graph-mark=""
                   x={108 + Math.min(0, v * 175)}
                   y={0}
                   width={Math.abs(v * 175)}

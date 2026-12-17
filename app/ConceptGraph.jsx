@@ -1,5 +1,6 @@
 import { fmt, distribution, portfolio } from "./math.mjs";
 import { meaning } from "./meaning.mjs";
+import { useGraphMotion } from "./useGraphMotion";
 const purple = "#7844d3",
   grey = "#d8d8df",
   ink = "#45444e";
@@ -30,6 +31,7 @@ function Bars({ values, labels, unit = "", max, selected }) {
     return (
       <g key={i}>
         <rect
+          data-graph-mark=""
           x={cx - 24}
           width="48"
           height={h}
@@ -71,6 +73,7 @@ function Risk({ i, x, w, finance }) {
         </T>
       ))}
       <polyline
+        data-graph-trace=""
         points={range(101)
           .map((p) => X(p) + "," + Y(val(p)))
           .join(" ")}
@@ -127,6 +130,7 @@ function Drawing({ i, x, w, b }) {
               <g key={j}>
                 <Line a={60} b={300} y={y} />
                 <path
+                  data-graph-trace=""
                   d={"M180 " + y + "H" + end}
                   stroke={purple}
                   strokeWidth="4"
@@ -158,6 +162,7 @@ function Drawing({ i, x, w, b }) {
                 fill="#eeeef1"
               />
               <rect
+                data-graph-mark=""
                 x={44}
                 y={31 + 59 * n}
                 width={84}
@@ -165,6 +170,7 @@ function Drawing({ i, x, w, b }) {
                 fill="#bbbcc6"
               />
               <rect
+                data-graph-mark=""
                 x={128}
                 y={31 + 59 * n}
                 width={2.8 * (v - 30)}
@@ -206,6 +212,7 @@ function Drawing({ i, x, w, b }) {
           {range(x).map((col) =>
             row < col ? (
               <circle
+                data-graph-mark=""
                 key={col}
                 cx={start + col * d}
                 cy={26 + row * d}
@@ -234,6 +241,7 @@ function Drawing({ i, x, w, b }) {
         <>
           {range(20).map((n) => (
             <circle
+              data-graph-mark=""
               key={n}
               cx={36 + 32 * (n % 10)}
               cy={49 + 38 * Math.floor(n / 10)}
@@ -276,6 +284,7 @@ function Drawing({ i, x, w, b }) {
             return (
               <g key={k}>
                 <rect
+                  data-graph-mark=""
                   x={a}
                   width={38}
                   y={130 - v * 9}
@@ -318,6 +327,7 @@ function Drawing({ i, x, w, b }) {
           ))}
           {[-2, 0, 1, 3, 5].map((v) => (
             <circle
+              data-graph-mark=""
               key={v}
               cx={117 + 42 * v}
               cy={86}
@@ -346,6 +356,7 @@ function Drawing({ i, x, w, b }) {
             </T>
           ))}
           <polyline
+            data-graph-trace=""
             points={points
               .map((v, k) => 48 + k * 36 + "," + (92 - 36 * v))
               .join(" ")}
@@ -355,6 +366,7 @@ function Drawing({ i, x, w, b }) {
           />
           {points.map((v, k) => (
             <circle
+              data-graph-mark=""
               key={k}
               cx={48 + k * 36}
               cy={92 - 36 * v}
@@ -385,6 +397,7 @@ export default function ConceptGraph({
   value,
   children,
 }) {
+  const motion = useGraphMotion(i);
   const caption = [
     b ? "Rendement quotidien (%)" : "Durée du trajet (min)",
     "Probabilité (%) selon le nombre de succès",
@@ -412,6 +425,7 @@ export default function ConceptGraph({
         children
       ) : (
         <svg
+          ref={motion}
           viewBox="0 0 360 164"
           role="img"
           aria-label={caption + " · " + value}

@@ -18,9 +18,8 @@ const steps = [
   [
     "Choisis ton point de départ",
     <>
-      Cette visite comporte six étapes. Tu peux la quitter à tout moment. Pour
-      ouvrir le menu sur téléphone, sélectionne l’icône en haut à gauche de
-      l’écran.
+      Tu peux quitter la visite à tout moment. Sur téléphone, sélectionne{" "}
+      <em>Menu</em> en haut à gauche de l’écran pour afficher la navigation.
     </>,
   ],
   [
@@ -57,6 +56,14 @@ const steps = [
     </>,
   ],
   [
+    "Dépose un support de cours",
+    <>
+      Dans le menu, ouvre <em>Mes cours</em>. En haut de la page, dans{" "}
+      <em>Cours privés</em>, saisis les identifiants de ton compte autorisé,
+      puis sélectionne <em>Se connecter</em>.
+    </>,
+  ],
+  [
     "À toi de choisir",
     <>
       Dans le menu, ouvre <em>Aujourd’hui</em> pour retrouver ta dernière leçon
@@ -66,6 +73,8 @@ const steps = [
     </>,
   ],
 ];
+const lastStep = steps.length - 1;
+
 export default function Guide({ nav, go }) {
   const ref = useRef(null);
   const [index, set] = useState(0),
@@ -274,7 +283,25 @@ export default function Guide({ nav, go }) {
               </p>
             </div>
           )}
-          {index === 5 &&
+          {index === lastStep - 1 && (
+            <ol className="uploadGuide">
+              <li>
+                Dans le champ <em>Support à importer</em>, choisis un fichier
+                de 6 Mo maximum, puis sélectionne <em>Déposer le support</em>.
+                Les formats acceptés sont indiqués sous le champ.
+              </li>
+              <li>
+                Consulte <em>Suivi des imports</em>, sous le formulaire, pour
+                voir si ton support est en attente, en cours de création ou à
+                vérifier.
+              </li>
+              <li>
+                Une fois la leçon vérifiée, ouvre son titre dans{" "}
+                <em>Leçons publiées</em>, sous le suivi. L’accès reste privé.
+              </li>
+            </ol>
+          )}
+          {index === lastStep &&
             [
               ["Découvrir les fractions", () => go(6)],
               ["Ouvrir mes cours", () => nav(4)],
@@ -299,9 +326,9 @@ export default function Guide({ nav, go }) {
           </button>
           <button
             className="black"
-            onClick={() => (index === 5 ? done() : change(index + 1))}
+            onClick={() => (index === lastStep ? done() : change(index + 1))}
           >
-            {index === 5 ? "Terminer" : "Suivant"}
+            {index === lastStep ? "Terminer" : "Suivant"}
             <ArrowRight />
           </button>
         </div>

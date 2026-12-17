@@ -22,9 +22,10 @@ const guidance = [
     réglages.
   </>,
   <>
-    Cette page reprend les exercices du support <em>Lecture 2</em> avec NumPy,
-    une bibliothèque de calcul en Python. Choisis un atelier dans la liste ou
-    utilise les raccourcis ci-dessous pour retrouver un exercice du cours.
+    Pour déposer un support ou retrouver une leçon importée, va à la section{" "}
+    <em>Cours privés</em> en haut de cette page. Plus bas, les ateliers
+    reprennent le support <em>Lecture 2</em> avec NumPy, une bibliothèque de
+    calcul en Python.
   </>,
   <>
     Sélectionne le nom d’une leçon pour lancer un test de trois questions. Tu

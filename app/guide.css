@@ -75,7 +75,15 @@ html:has(.guide[open]) {
   margin-top: 2px;
 }
 .guideFoot {
+  gap: 8px;
   margin-top: 24px;
+}
+.uploadGuide {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding-inline-start: 20px;
+  line-height: 1.6;
 }
 .guide .work-input output {
   font-size: 20px;
@@ -131,24 +139,17 @@ html:has(.guide[open]) {
 .tryGuide .conceptPlot svg {
   max-width: 320px;
 }
-@media (max-width: 1050px) {
-  header > span:not(.divider),
-  header > svg:last-of-type {
-    display: none;
+@media (max-width: 760px) {
+  .guide {
+    width: calc(100% - var(--page-gutter) * 2);
+    max-width: none;
+    padding: 16px;
   }
 }
 @media (max-width: 640px) {
-  header .divider,
-  header .divider + button,
-  header .divider + button + svg {
-    display: none;
-  }
   .guideButton {
     padding: 8px;
     gap: 4px;
-  }
-  .guide {
-    padding: 20px;
   }
   .guide form {
     flex-wrap: wrap;

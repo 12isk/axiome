@@ -416,9 +416,10 @@ export default function App() {
           <span className="divider" />
           {lesson ? (
             <>
-              <button onClick={() => nav(1)}>Explorer</button>
-              <ChevronRight />
+              <button className="breadcrumbLink" onClick={() => nav(1)}>Explorer</button>
+              <ChevronRight className="breadcrumbArrow" />
               <button
+                className="breadcrumbLink"
                 onClick={() => {
                   nav(1);
                   T(domain);
@@ -426,11 +427,11 @@ export default function App() {
               >
                 {domain}
               </button>
-              <ChevronRight />
-              <span>{title}</span>
+              <ChevronRight className="breadcrumbArrow" />
+              <span className="headerTitle">{title}</span>
             </>
           ) : (
-            pages[page]
+            <span className="headerTitle">{pages[page]}</span>
           )}
           <button
             className="search"

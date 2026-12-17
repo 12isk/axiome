@@ -593,6 +593,10 @@ article label {
   }
 }
 @media (max-width: 760px) {
+  /* Mobile spacing pass using Unslop by @heydamir (CC BY 4.0). */
+  .shell {
+    --page-gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
   .lab {
     display: block;
   }
@@ -620,8 +624,7 @@ article label {
   .tabs svg,
   .tabs select,
   .search span,
-  header > span:not(.divider),
-  header > svg:last-of-type {
+  header :is(.divider, .breadcrumbLink, .breadcrumbArrow) {
     display: none;
   }
   .tabs select {
@@ -631,7 +634,9 @@ article label {
     padding: 6px 0;
   }
   .wrap {
-    width: 92%;
+    width: auto;
+    margin-inline: var(--page-gutter);
+    margin-bottom: 48px;
   }
   .desc {
     font-size: 15px;
@@ -664,11 +669,13 @@ article label {
   }
   header {
     font-size: 12px;
-    gap: 3px;
+    gap: 8px;
     height: 56px;
+    padding-inline: var(--page-gutter);
   }
-  .divider {
-    margin: 0 3px;
+  header :is(button[title="Menu"], .search, .guideButton) {
+    min-height: 36px;
+    padding: 8px;
   }
   .ref {
     display: none;
@@ -704,10 +711,5 @@ article label {
   }
   .result b {
     font-size: 24px;
-  }
-  header .divider,
-  header .divider + button,
-  header .divider + button + svg {
-    display: none;
   }
 }

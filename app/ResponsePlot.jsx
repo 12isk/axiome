@@ -1,10 +1,12 @@
 import { fmt } from "./math.mjs";
 import { workshops } from "./curriculum/index.mjs";
+import { useGraphMotion } from "./useGraphMotion";
 const ink = "#282731",
   accent = "#7945ce",
   grid = "#dfdce5";
 const seq = (n) => Array.from({ length: n }, (_, i) => i);
 function Matrix({ id, x }) {
+  const motion = useGraphMotion(id);
   const array = {
     14: [[10, 20, 30, 40, 50, 60]],
     15: seq(x).map((n) => [3 * n + 1, 3 * n + 2, 3 * n + 3]),
@@ -33,6 +35,7 @@ function Matrix({ id, x }) {
     height = Math.min(46, 235 / array.length);
   return (
     <svg
+      ref={motion}
       viewBox={"0 0 360 " + (array.length * height + 44)}
       role="img"
       aria-label={
@@ -64,6 +67,7 @@ function Matrix({ id, x }) {
               }
             >
               <rect
+                data-graph-mark=""
                 x={2}
                 y={2}
                 width={width - 4}
@@ -108,6 +112,7 @@ function Matrix({ id, x }) {
   );
 }
 function Curve({ id, x, b, change }) {
+  const motion = useGraphMotion(id);
   const a = workshops[id],
     { control, compute } = a;
   const [label, lo, hi, step] = control;
@@ -139,6 +144,7 @@ function Curve({ id, x, b, change }) {
   };
   return (
     <svg
+      ref={motion}
       viewBox="0 0 360 184"
       className="inputPlot"
       role="img"
@@ -179,6 +185,7 @@ function Curve({ id, x, b, change }) {
       {discrete && n <= 50 ? (
         data.map(([z, v]) => (
           <rect
+            data-graph-mark=""
             key={z}
             x={X(z) - Math.min(7, 108 / n)}
             y={Math.min(Y(v), Y(0))}
@@ -189,6 +196,7 @@ function Curve({ id, x, b, change }) {
         ))
       ) : (
         <polyline
+          data-graph-trace=""
           points={points}
           fill="none"
           stroke={accent}

@@ -1,5 +1,6 @@
 .space {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: clamp(16px, 3vw, 24px);
   margin-bottom: 28px;
@@ -62,6 +63,11 @@
   background: #fff;
   font: inherit;
   max-width: 100%;
+}
+
+.space input[type="file"] {
+  width: 100%;
+  min-width: 0;
 }
 
 .space textarea {

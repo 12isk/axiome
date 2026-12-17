@@ -14,6 +14,7 @@ import Lenis from "lenis";
 import ConceptGraph from "./ConceptGraph";
 import { correct } from "./curriculum/core.mjs";
 import { Task, Explanation } from "./Context";
+import { useGraphMotion } from "./useGraphMotion";
 
 export function useMotion(page, mode, id, calm) {
   const scroll = useRef(null);
@@ -77,8 +78,10 @@ function Input({ spec, value, onChange }) {
   );
 }
 function Bell({ width, finance }) {
+  const motion = useGraphMotion();
   return (
     <svg
+      ref={motion}
       viewBox="0 0 360 112"
       style={{ width: "100%", display: "block" }}
       role="img"
@@ -87,7 +90,7 @@ function Bell({ width, finance }) {
       {Array.from({ length: 81 }, (_, i) => {
         const z = (i - 40) / 12;
         return (
-          <g key={i} fill={Math.abs(z) <= width ? "#8851dc" : "#ceced4"}>
+          <g data-graph-mark="" key={i} fill={Math.abs(z) <= width ? "#8851dc" : "#ceced4"}>
             {Array.from(
               { length: Math.round(20 * Math.exp((-z * z) / 2)) },
               (_, j) => (

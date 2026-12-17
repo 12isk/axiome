@@ -9,6 +9,7 @@ import {
   Info,
 } from "lucide-react";
 import { distribution, fmt } from "./math.mjs";
+import { useGraphMotion } from "./useGraphMotion";
 function Slider({ label, sym, min, max, step, value, change }) {
   const limit = (x) =>
     change(Math.max(min, Math.min(max, Math.round(x / step) * step)));
@@ -51,6 +52,7 @@ function Slider({ label, sym, min, max, step, value, change }) {
   );
 }
 export default function Lab({ bin = false }) {
+  const motion = useGraphMotion(bin);
   const init = bin ? [10, 0.5, 4, 6] : [0, 1, -1, 1];
   const [[m, s, a, b], set] = useState(init),
     [dots, D] = useState(true),
@@ -190,6 +192,7 @@ export default function Lab({ bin = false }) {
           </p>
         )}
         <svg
+          ref={motion}
           className="graph"
           viewBox="-26 0 780 356"
           role="img"
@@ -246,14 +249,16 @@ export default function Lab({ bin = false }) {
           <text x="724" y="330">
             x
           </text>
-          <path d={shape} fill={dots ? "url(#p" + bin + "0)" : "#ececf0"} />
+          <path data-graph-mark="" d={shape} fill={dots ? "url(#p" + bin + "0)" : "#ececf0"} />
           <path
+            data-graph-mark=""
             d={shape}
             clipPath={"url(#area" + bin + ")"}
             fill={dots ? "url(#p" + bin + "1)" : "#c6a9ff"}
           />
           {!bin && (
             <path
+              data-graph-trace=""
               d={"M" + line}
               fill="none"
               stroke="#8851e2"

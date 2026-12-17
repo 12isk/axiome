@@ -2,8 +2,10 @@ import { useMemo, useState } from "react";
 import { basket, walks } from "./curriculum/simulation.mjs";
 import { fmt } from "./math.mjs";
 import { PythonCode } from "./PythonCode";
+import { useGraphMotion } from "./useGraphMotion";
 const pct = (n) => fmt(n * 100, 2) + " %";
 function Walks({ seed }) {
+  const motion = useGraphMotion(seed);
   const { paths, sd, mean } = useMemo(() => walks(seed), [seed]);
   const bound = Math.max(...paths.flat().map(Math.abs), 1);
   return (
@@ -14,6 +16,7 @@ function Walks({ seed }) {
         premiers.
       </p>
       <svg
+        ref={motion}
         role="img"
         aria-label="Cinq trajectoires de mille pas"
         viewBox="0 0 480 210"
@@ -31,6 +34,7 @@ function Walks({ seed }) {
         ))}
         {paths.map((path, j) => (
           <polyline
+            data-graph-trace=""
             key={j}
             stroke={["#7945ce", "#368593", "#bd6d46", "#4e546b", "#aa95cb"][j]}
             fill="none"
@@ -73,6 +77,7 @@ function Walks({ seed }) {
   );
 }
 function Basket({ seed }) {
+  const motion = useGraphMotion(seed);
   const [weighted, W] = useState(true),
     a = useMemo(() => basket(seed, weighted), [seed, weighted]);
   return (
@@ -94,6 +99,7 @@ function Basket({ seed }) {
         ))}
       </div>
       <svg
+        ref={motion}
         role="img"
         aria-label="Poids des vingt actifs en pourcentage"
         viewBox="0 0 480 172"
@@ -111,6 +117,7 @@ function Basket({ seed }) {
           return (
             <g key={i}>
               <rect
+                data-graph-mark=""
                 x={56 + i * 21}
                 width={14}
                 y={140 - h}
