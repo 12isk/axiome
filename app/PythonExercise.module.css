@@ -1,0 +1,77 @@
+.exercise {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 24px 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #dcd5e8;
+  border-radius: 12px;
+  background: #f8f6fc;
+}
+
+.exercise > h3,
+.exercise > p {
+  margin: 0;
+}
+
+.exercise label,
+.exercise summary {
+  font-weight: 600;
+}
+
+.exercise summary {
+  cursor: pointer;
+}
+
+.exercise textarea {
+  width: 100%;
+  min-height: 10em;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid #76668e;
+  border-radius: 7px;
+  background: #fff;
+  color: #20192b;
+  font: 16px / 1.6 "IBM Plex Mono", monospace;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+
+.exercise textarea:focus-visible,
+.exercise button:focus-visible,
+.exercise summary:focus-visible {
+  outline: 2px solid #6042a2;
+  outline-offset: 3px;
+}
+
+.exercise pre {
+  min-width: 0;
+  max-width: 100%;
+  margin: 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.status:empty {
+  position: absolute;
+}
+
+.results {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-inline-start: 20px;
+  overflow-wrap: anywhere;
+}

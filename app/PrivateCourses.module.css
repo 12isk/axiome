@@ -1,0 +1,74 @@
+.space {
+  display: grid;
+  gap: 12px;
+  padding: clamp(14px, 3vw, 26px);
+  margin-bottom: 28px;
+  min-width: 0;
+  border: 1px solid #dcd5e8;
+  background: #f8f6fc;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.space :is(h2, h3, h4, p) {
+  margin: 0;
+}
+
+.space a {
+  color: #4d307e;
+  text-decoration: underline;
+}
+
+.form, .question fieldset, .block {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.space label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.space input:not([type="radio"]) {
+  padding: 8px;
+  border: 1px solid #76668e;
+  border-radius: 6px;
+  font: inherit;
+  max-width: 100%;
+}
+
+.space textarea {
+  box-sizing: border-box;
+  width: min(100%, 70ch);
+  padding: 8px;
+  font: .9rem/1.5 "IBM Plex Mono", monospace;
+  resize: vertical;
+}
+
+.agentSource { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.list button { margin-inline-start: 8px; }
+.block, .question { margin: 14px 0; }
+.body { white-space: pre-wrap; }
+.source { font-size: .9rem; }
+.source summary { cursor: pointer; }
+.source blockquote { margin: 6px 0; padding-inline-start: 12px; border-inline-start: 2px solid #76668e; }
+.question fieldset { border: 1px solid #dcd5e8; padding: 12px; margin: 0 0 8px; }
+.question .option { display: flex; align-items: baseline; gap: 7px; font-weight: 400; }
+.space :is(button, input, a, summary):focus-visible { outline: 2px solid #6042a2; outline-offset: 3px; }

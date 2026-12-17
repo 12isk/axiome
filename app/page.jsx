@@ -37,6 +37,9 @@ import {
 } from "./curriculum/index.mjs";
 import { Explore } from "./Explore";
 import { Practice, CourseBook, useMotion } from "./Practice";
+import PythonExercise from "./PythonExercise";
+import PrivateCourses from "./PrivateCourses";
+import { pythonExercises } from "./curriculum/python-exercises.mjs";
 import { parse } from "./math.mjs";
 import Lab from "./Lab";
 import { symbols } from "./curriculum/symbols.mjs";
@@ -271,6 +274,10 @@ export default function App() {
       D(d);
       I(d.last || 0);
     } catch {}
+    const privateEntry = new URLSearchParams(window.location.search);
+    if (privateEntry.has("cours") || privateEntry.has("recuperation") || privateEntry.has("traitement") || window.location.hash === "#cours-prives") {
+      P(4);
+    }
     Y(true);
     function key(e) {
       if (document.querySelector(".guide[open]")) return;
@@ -548,11 +555,12 @@ export default function App() {
                     <p>{error}</p>
                     <h3>Lire le calcul en Python</h3>
                     <p className="basicNote">
-                      Ce code illustre la méthode. Il ne s’exécute pas dans la
-                      leçon. <code>np</code> désigne la bibliothèque NumPy. Le
+                      Ce code illustre la méthode. <code>np</code> désigne la
+                      bibliothèque NumPy. Le
                       texte après <code>#</code> est un commentaire.
                     </p>
                     <pre>{python}</pre>
+                    {pythonExercises[id] && <PythonExercise key={id} lessonId={id} />}
                     {pre.length > 0 && <h3>Prérequis</h3>}
                     {pre.map((i) => (
                       <button className="chip" key={i} onClick={() => A(i)}>
@@ -695,7 +703,10 @@ export default function App() {
                 </>
               )}
               {page === 4 && (
-                <CourseBook chapters={chapters} lessons={L} go={go} />
+                <>
+                  <PrivateCourses />
+                  <CourseBook chapters={chapters} lessons={L} go={go} />
+                </>
               )}
               {page === 5 && (
                 <>

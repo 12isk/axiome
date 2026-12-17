@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import PortfolioCase from "./PortfolioCase";
+import PythonExercise from "./PythonExercise";
 import dynamic from "next/dynamic";
 const Simulations = dynamic(() => import("./Simulations"), { ssr: false });
 import { workshops, meaning } from "./curriculum/index.mjs";
@@ -274,6 +275,7 @@ export function CourseBook({ chapters, go, lessons }) {
       <div className="jumpLinks">
         {[
           ["pratique", "Atelier guidé"],
+          ["python", "Exercice Python"],
           ["diapos", "Notions par diapositive"],
           ["simuler", "Simulations"],
           ["minimum", "Portefeuille à cinq actifs"],
@@ -324,6 +326,9 @@ export function CourseBook({ chapters, go, lessons }) {
           {chapter?.[2] ||
             "x, y = 0.5 * 0.20, 0.5 * 0.20\nrho = 0\nvariance = x**2 + y**2 + 2*rho*x*y\nvolatilite = np.sqrt(variance)  # 0.1414 environ"}
         </pre>
+        <div id="python" tabIndex={-1}>
+          <PythonExercise key={i} lessonId={i + 7} />
+        </div>
         <button className="chip" onClick={() => go(i + 7)}>
           Leçon complète · {lessons[i + 7][0]}
           <ArrowRight />

@@ -1,0 +1,4 @@
+project_id = "axiome"
+
+[functions.prepare-course-import]
+verify_jwt = true
