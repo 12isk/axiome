@@ -9,6 +9,7 @@ import {
   evaluateWeights,
 } from "./curriculum/portfolio.mjs";
 import { fmt } from "./math.mjs";
+import { PythonCode } from "./PythonCode";
 const pct = (n) => fmt(n * 100, 2) + " %";
 export default function PortfolioCase({ go }) {
   const [x, X] = useState(0),
@@ -174,11 +175,11 @@ export default function PortfolioCase({ go }) {
           wᵢΣᵢⱼwⱼ, additionne-les puis prends la racine. Le ratio de Sharpe
           divise le rendement excédentaire par cette volatilité.
         </p>
-        <pre>
+        <PythonCode>
           {
             "Sigma = np.diag(vol) @ corr @ np.diag(vol)\nu = np.linalg.solve(Sigma, np.ones(5))\nw = u / u.sum()\nR = w @ ret\nsigma = np.sqrt(w @ Sigma @ w)\nsharpe = R / sigma"
           }
-        </pre>
+        </PythonCode>
         <button className="chip" onClick={() => go(13)}>
           Revoir la variance minimale
         </button>

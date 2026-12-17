@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useExerciseMotion } from "./useExerciseMotion";
 import styles from "./PrivateCourses.module.css";
 
 export default function CourseProcessor({ api }) {
+  const panel = useRef(null);
   const [job, setJob] = useState(null);
   const [draft, setDraft] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  useExerciseMotion(panel, job?.id || message, "[data-source-part], [role=status]:not(:empty)", Boolean(job || message));
 
   async function claim() {
     setBusy(true);
@@ -57,14 +60,14 @@ export default function CourseProcessor({ api }) {
   }
 
   return (
-    <div className={styles.form}>
+    <div ref={panel} className={styles.form}>
       <h3>Traitement des supports</h3>
-      <p>Cette interface prend un seul support à la fois et vérifie la leçon avant sa publication privée.</p>
+      <p>Ouvre un support, puis soumets la leçon pour vérification avant sa publication privée.</p>
       {job ? (
         <form className={styles.form} onSubmit={complete}>
           <strong>{job.filename}</strong>
           {job.parts.map((part) => (
-            <section key={part.id} className={styles.block}>
+            <section key={part.id} className={styles.block} data-source-part>
               <h4>{part.id}</h4>
               <pre className={styles.agentSource}>{part.text}</pre>
             </section>

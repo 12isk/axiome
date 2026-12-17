@@ -38,6 +38,7 @@ import {
 import { Explore } from "./Explore";
 import { Practice, CourseBook, useMotion } from "./Practice";
 import PythonExercise from "./PythonExercise";
+import { PythonCode } from "./PythonCode";
 import PrivateCourses from "./PrivateCourses";
 import { pythonExercises } from "./curriculum/python-exercises.mjs";
 import { parse } from "./math.mjs";
@@ -559,7 +560,7 @@ export default function App() {
                       bibliothèque NumPy. Le
                       texte après <code>#</code> est un commentaire.
                     </p>
-                    <pre>{python}</pre>
+                    <PythonCode>{python}</PythonCode>
                     {pythonExercises[id] && <PythonExercise key={id} lessonId={id} />}
                     {pre.length > 0 && <h3>Prérequis</h3>}
                     {pre.map((i) => (

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { pythonExercises } from "./curriculum/python-exercises.mjs";
 import { MAX_PYTHON_LENGTH, pythonFrame } from "./python-runtime.mjs";
+import { PythonCode, PythonEditor } from "./PythonCode";
+import { useExerciseMotion } from "./useExerciseMotion";
 import styles from "./PythonExercise.module.css";
 
 function shapeText(shape) {
@@ -27,7 +29,7 @@ function CaseResult({ result }) {
     case "invalid":
       return "La fonction doit renvoyer des nombres réels finis.";
     case "error":
-      return <pre>{error}</pre>;
+      return <pre className={styles.diagnostic}>{error}</pre>;
     default:
       return null;
   }
@@ -37,6 +39,7 @@ export default function PythonExercise({ lessonId }) {
   const exercise = pythonExercises[lessonId];
   const id = useId();
   const frame = useRef(null);
+  const panel = useRef(null);
   const job = useRef(null);
   const counter = useRef(0);
   const [frameLoaded, setFrameLoaded] = useState(false);
@@ -44,6 +47,7 @@ export default function PythonExercise({ lessonId }) {
   const [phase, setPhase] = useState("");
   const [message, setMessage] = useState("");
   const [report, setReport] = useState(null);
+  useExerciseMotion(panel, report, "[data-python-result]", Boolean(report));
 
   const finish = useCallback((status) => {
     const active = job.current;
@@ -128,7 +132,7 @@ export default function PythonExercise({ lessonId }) {
   const failed = report?.check && report.report.results?.some(({ status }) => status !== "passed");
 
   return (
-    <section className={styles.exercise} aria-labelledby={`${id}-heading`}>
+    <section ref={panel} className={styles.exercise} aria-labelledby={`${id}-heading`}>
       <h3 id={`${id}-heading`}>Exercice Python</h3>
       <p>{exercise.instruction}</p>
       <p id={`${id}-instructions`}>
@@ -137,10 +141,9 @@ export default function PythonExercise({ lessonId }) {
       </p>
       <details>
         <summary>Voir les données du premier exemple</summary>
-        <pre><code>{`calculer(${exercise.cases[0].args.map((arg) => JSON.stringify(arg)).join(", ")})`}</code></pre>
+        <PythonCode>{`calculer(${exercise.cases[0].args.map((arg) => JSON.stringify(arg)).join(", ")})`}</PythonCode>
       </details>
-      <label htmlFor={`${id}-code`}>Code Python</label>
-      <textarea
+      <PythonEditor
         id={`${id}-code`}
         aria-describedby={`${id}-instructions`}
         value={code}
@@ -149,12 +152,8 @@ export default function PythonExercise({ lessonId }) {
           setMessage("");
           setReport(null);
         }}
-        rows={8}
         maxLength={MAX_PYTHON_LENGTH}
         readOnly={running}
-        autoCapitalize="none"
-        autoComplete="off"
-        spellCheck={false}
       />
       <div className={styles.actions}>
         <button type="button" className="black" onClick={() => run(false)} disabled={!frameLoaded || running || !code.trim()}>
@@ -171,11 +170,11 @@ export default function PythonExercise({ lessonId }) {
         </button>
       </div>
       <p className={styles.status} role="status">{phase || message}</p>
-      {report?.report.error && <pre>{report.report.error}</pre>}
+      {report?.report.error && <pre className={styles.diagnostic} data-python-result>{report.report.error}</pre>}
       {report?.report.results && (
         <ul className={styles.results}>
           {report.report.results.map((result) => (
-            <li key={result.label}>
+            <li key={result.label} data-python-result data-result={result.status}>
               <strong>{result.label}</strong>
               <div><CaseResult result={result} /></div>
             </li>
@@ -186,7 +185,7 @@ export default function PythonExercise({ lessonId }) {
       {report?.output && (
         <div>
           <strong>Affichage du programme</strong>
-          <pre>{report.output}{report.truncated && "\n… sortie abrégée"}</pre>
+          <pre className={styles.diagnostic}>{report.output}{report.truncated && "\n… sortie abrégée"}</pre>
         </div>
       )}
       <iframe

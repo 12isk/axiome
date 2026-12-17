@@ -1,51 +1,52 @@
 .exercise {
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   min-width: 0;
   margin: 24px 0;
-  padding: clamp(14px, 3vw, 24px);
-  border: 1px solid #dcd5e8;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f8f6fc;
+  background: #fafafa;
+  letter-spacing: 0;
 }
 
-.exercise > h3,
-.exercise > p {
+.exercise.exercise > :is(h3, p, details) {
   margin: 0;
+}
+
+.exercise > h3::after,
+.status:not(:empty)::before {
+  display: block;
+  content: "";
+  width: 32px;
+  height: 2px;
+  margin-top: 8px;
+  background: var(--purple);
+  transform-origin: left center;
+  transform: scaleX(var(--axiome-rule, 1));
+}
+
+.status:not(:empty)::before {
+  margin: 0 0 8px;
 }
 
 .exercise label,
 .exercise summary {
-  font-weight: 600;
+  font-weight: 550;
 }
 
 .exercise summary {
   cursor: pointer;
 }
 
-.exercise textarea {
-  width: 100%;
-  min-height: 10em;
-  padding: 12px;
-  resize: vertical;
-  border: 1px solid #76668e;
-  border-radius: 7px;
-  background: #fff;
-  color: #20192b;
-  font: 16px / 1.6 "IBM Plex Mono", monospace;
-  tab-size: 4;
-  white-space: pre;
-  overflow: auto;
-}
-
-.exercise textarea:focus-visible,
 .exercise button:focus-visible,
 .exercise summary:focus-visible {
   outline: 2px solid #6042a2;
   outline-offset: 3px;
 }
 
-.exercise pre {
+.exercise .diagnostic {
   min-width: 0;
   max-width: 100%;
   margin: 4px 0;
@@ -70,8 +71,23 @@
 
 .results {
   display: grid;
-  gap: 8px;
+  gap: 0;
   margin: 0;
-  padding-inline-start: 20px;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
   overflow-wrap: anywhere;
+}
+
+.results li {
+  padding: 12px 0;
+  border-block-end: 1px solid var(--line);
+}
+
+.results li[data-result="passed"] > div {
+  color: #295846;
+}
+
+:global(.quiet) .exercise {
+  --axiome-rule: 1 !important;
 }

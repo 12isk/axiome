@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { basket, walks } from "./curriculum/simulation.mjs";
 import { fmt } from "./math.mjs";
+import { PythonCode } from "./PythonCode";
 const pct = (n) => fmt(n * 100, 2) + " %";
 function Walks({ seed }) {
   const { paths, sd, mean } = useMemo(() => walks(seed), [seed]);
@@ -62,11 +63,11 @@ function Walks({ seed }) {
           mélangerait des simulations différentes. Pour tracer le départ, ajoute
           une ligne de zéros avant le cumul.
         </p>
-        <pre>
+        <PythonCode>
           {
             "rng = np.random.default_rng(42)\npas = rng.choice([-1, 1], size=(1000, 5000))\nS = pas.cumsum(axis=0)\npremiers = S[:, :5]"
           }
-        </pre>
+        </PythonCode>
       </details>
     </>
   );
@@ -158,11 +159,11 @@ function Basket({ seed }) {
             </tbody>
           </table>
         </div>
-        <pre>
+        <PythonCode>
           {
             "R = rng.normal(ret/250, vol/np.sqrt(250), (2500,20))\nC = np.corrcoef(R, rowvar=False)\nD = np.diag(vol)\nSigma = D @ C @ D\nrisque = np.sqrt(w @ Sigma @ w)"
           }
-        </pre>
+        </PythonCode>
         <p>
           La dernière racine est indispensable. Le script fourni s’arrête au
           calcul de la variance.

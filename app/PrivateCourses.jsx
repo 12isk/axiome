@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import CourseProcessor from "./CourseProcessor";
+import { useExerciseMotion } from "./useExerciseMotion";
 import styles from "./PrivateCourses.module.css";
 
 const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -155,7 +156,7 @@ function AccountForm({ api, recovery, onPasswordChanged }) {
   }
 
   return (
-    <form onSubmit={submit} className={styles.form}>
+    <form onSubmit={submit} className={`${styles.form} ${styles.account}`}>
       {!recovery && <label>Adresse e-mail<input name="email" type="email" autoComplete="email" required /></label>}
       {!reset && (
         <label>
@@ -179,6 +180,7 @@ function AccountForm({ api, recovery, onPasswordChanged }) {
 }
 
 export default function PrivateCourses() {
+  const panel = useRef(null);
   const [api, setApi] = useState(null);
   const [auth, setAuth] = useState({ loaded: false, session: null });
   const [member, setMember] = useState(null);
@@ -218,6 +220,7 @@ export default function PrivateCourses() {
 
   const userId = auth.session?.user.id;
   const access = member && member.id === userId ? member.access : "loading";
+  useExerciseMotion(panel, detail?.id || access, ":scope > h2, :scope > form, :scope > article");
   useEffect(() => {
     if (!api || !userId) return;
     let active = true;
@@ -311,7 +314,7 @@ export default function PrivateCourses() {
   }
 
   return (
-    <section className={styles.space} id="cours-prives" aria-labelledby="titre-cours-prives">
+    <section ref={panel} className={styles.space} id="cours-prives" aria-labelledby="titre-cours-prives">
       <h2 id="titre-cours-prives">Cours privés</h2>
       {!projectUrl || !publishableKey ? (
         <p>La connexion Supabase de cet espace reste à configurer.</p>

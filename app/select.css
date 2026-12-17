@@ -1,0 +1,62 @@
+/* Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
+.shell select {
+  max-inline-size: 100%;
+  min-block-size: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fff;
+  letter-spacing: 0;
+}
+
+.shell select:hover {
+  border-color: #b7aec6;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .shell select,
+  .shell select::picker(select) {
+    appearance: base-select;
+  }
+
+  .shell select::picker(select) {
+    max-block-size: min(320px, 55dvh);
+    max-inline-size: calc(100vw - 24px);
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .shell select option {
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    white-space: normal;
+  }
+
+  .shell select option:checked {
+    background: #f3eff8;
+    color: #4d307e;
+  }
+
+  .shell select option:is(:hover, :focus-visible):not(:disabled) {
+    background: #ede8f3;
+  }
+
+  .shell select::picker-icon {
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shell:not(.quiet) select:open::picker(select) {
+      animation: axiome-picker-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+}
+
+@keyframes axiome-picker-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}

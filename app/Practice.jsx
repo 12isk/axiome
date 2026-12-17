@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import PortfolioCase from "./PortfolioCase";
 import PythonExercise from "./PythonExercise";
+import { PythonCode } from "./PythonCode";
 import dynamic from "next/dynamic";
 const Simulations = dynamic(() => import("./Simulations"), { ssr: false });
 import { workshops, meaning } from "./curriculum/index.mjs";
@@ -322,10 +323,10 @@ export function CourseBook({ chapters, go, lessons }) {
           fixes, même si tu modifies le curseur de l’atelier. <code>np</code>{" "}
           représente NumPy.
         </p>
-        <pre>
+        <PythonCode>
           {chapter?.[2] ||
             "x, y = 0.5 * 0.20, 0.5 * 0.20\nrho = 0\nvariance = x**2 + y**2 + 2*rho*x*y\nvolatilite = np.sqrt(variance)  # 0.1414 environ"}
-        </pre>
+        </PythonCode>
         <div id="python" tabIndex={-1}>
           <PythonExercise key={i} lessonId={i + 7} />
         </div>
